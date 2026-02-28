@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tạp Hóa Sang Lũy - Tiện lợi mỗi ngày, ngay gần nhà bạn</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            red: '#e11d48',    // Đỏ nổi bật
+                            orange: '#f97316', // Cam thân thiện
+                            yellow: '#fbbf24', // Vàng ấm
+                            green: '#16a34a'   // Xanh tươi
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        
+        /* Hiệu ứng rung cho nút gọi điện */
+        @keyframes ring {
+            0% { transform: rotate(0); }
+            10% { transform: rotate(15deg); }
+            20% { transform: rotate(-15deg); }
+            30% { transform: rotate(15deg); }
+            40% { transform: rotate(-15deg); }
+            50% { transform: rotate(0); }
+            100% { transform: rotate(0); }
+        }
+        .animate-ring { animation: ring 2s infinite ease-in-out; }
+
+        /* Nút Floating Action Button (FAB) */
+        .fab-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 50;
+            display: flex;
+            flex-col;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <!-- Header / Navbar -->
+    <nav class="bg-white shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-brand-red rounded-full flex items-center justify-center text-white shadow-sm">
+                        <i class="fa-solid fa-store text-xl sm:text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-extrabold text-xl sm:text-2xl text-brand-red tracking-tight leading-none">SANG LŨY</h1>
+                        <p class="text-[10px] sm:text-xs text-gray-500 font-semibold uppercase tracking-wider">Tạp Hóa & Tiện Lợi</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#gioi-thieu" class="text-gray-600 hover:text-brand-red font-medium transition">Giới thiệu</a>
+                    <a href="#mat-hang" class="text-gray-600 hover:text-brand-red font-medium transition">Mặt hàng</a>
+                    <a href="#lien-he" class="text-gray-600 hover:text-brand-red font-medium transition">Liên hệ</a>
+                    <a href="tel:0901234567" class="bg-brand-red text-white px-5 py-2 rounded-full font-bold hover:bg-rose-700 transition flex items-center gap-2 shadow-lg shadow-red-500/30">
+                        <i class="fa-solid fa-phone animate-ring"></i> Đặt giao ngay
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-600 hover:text-brand-red p-2 focus:outline-none">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#gioi-thieu" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-rose-50 hover:text-brand-red">Giới thiệu</a>
+                <a href="#mat-hang" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-rose-50 hover:text-brand-red">Mặt hàng</a>
+                <a href="#lien-he" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-rose-50 hover:text-brand-red">Liên hệ & Bản đồ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="relative bg-brand-red pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="currentColor"/></pattern></defs>
+                <rect width="100%" height="100%" fill="url(#dots)" />
+            </svg>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-10">
+            <div class="w-full md:w-1/2 text-center md:text-left text-white">
+                <span class="inline-block py-1 px-3 rounded-full bg-white/20 text-white text-sm font-semibold mb-4 backdrop-blur-sm border border-white/30">
+                    Mở cửa từ 06:00 - 22:00
+                </span>
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">
+                    Tạp Hóa Sang Lũy <br />
+                    <span class="text-brand-yellow">Cần gì cũng có!</span>
+                </h2>
+                <p class="text-lg md:text-xl text-rose-100 mb-8 max-w-lg mx-auto md:mx-0">
+                    Phục vụ bà con lối xóm với đa dạng mặt hàng thiết yếu, giá cả bình dân. Giao hàng tận cửa nhanh chóng chỉ bằng một cuộc gọi.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="tel:0901234567" class="bg-brand-yellow text-red-900 px-8 py-3.5 rounded-full font-bold text-lg hover:bg-yellow-400 transition shadow-lg flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i> Gọi Giao Hàng Ngay
+                    </a>
+                    <a href="#mat-hang" class="bg-white/10 text-white border border-white/30 px-8 py-3.5 rounded-full font-bold text-lg hover:bg-white/20 transition flex items-center justify-center">
+                        Xem Mặt Hàng
+                    </a>
+                </div>
+            </div>
+            
+            <div class="w-full md:w-1/2">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hàng hóa đa dạng" class="rounded-2xl shadow-2xl border-4 border-white transform md:rotate-2 hover:rotate-0 transition duration-300 w-full object-cover h-[300px] md:h-[400px]">
+            </div>
+        </div>
+        
+        <!-- Curvy bottom -->
+        <div class="absolute bottom-0 w-full overflow-hidden leading-none rotate-180">
+            <svg class="relative block w-full h-[50px] md:h-[100px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="fill-gray-50"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Tại sao chọn Sang Lũy? -->
+    <section id="gioi-thieu" class="py-16 md:py-20 relative z-20 -mt-10 md:-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Feature 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-gray-100 text-center hover:-translate-y-2 transition duration-300">
+                    <div class="w-16 h-16 bg-red-100 text-brand-red rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Đa Dạng Mặt Hàng</h3>
+                    <p class="text-gray-600">Từ gạo, mắm muối, gia vị đến bánh kẹo, đồ uống, hóa mỹ phẩm. Hàng mới nhập liên tục mỗi ngày.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-gray-100 text-center hover:-translate-y-2 transition duration-300">
+                    <div class="w-16 h-16 bg-green-100 text-brand-green rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                        <i class="fa-solid fa-motorcycle"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Giao Hàng Quanh Khu Vực</h3>
+                    <p class="text-gray-600">Chỉ cần nhắn Zalo hoặc gọi điện, cửa hàng soạn sẵn và giao tận nhà cho bà con thật nhanh chóng.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-gray-100 text-center hover:-translate-y-2 transition duration-300">
+                    <div class="w-16 h-16 bg-yellow-100 text-brand-orange rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Giá Cả Bình Dân</h3>
+                    <p class="text-gray-600">Cam kết bán đúng giá, giá bình dân như ở chợ. Cân đúng, bán đủ, uy tín làm nên thương hiệu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Các mặt hàng chính -->
+    <section id="mat-hang" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-800 mb-4">Các Mặt Hàng Tại Cửa Hàng</h2>
+                <div class="w-20 h-1.5 bg-brand-red mx-auto rounded-full"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Tạp hóa Sang Lũy cung cấp đầy đủ các nhu yếu phẩm hàng ngày cho gia đình bạn.</p>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                <!-- Danh mục 1 -->
+                <div class="bg-rose-50 rounded-xl overflow-hidden group cursor-pointer border border-rose-100">
+                    <div class="h-40 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1588614959060-4d144f28b207?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Gia vị & Lương thực" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-gray-800 text-lg mb-1">Gia Vị & Lương Thực</h3>
+                        <p class="text-xs text-gray-500">Gạo, mắm, muối, dầu ăn, mì tôm...</p>
+                    </div>
+                </div>
+
+                <!-- Danh mục 2 -->
+                <div class="bg-blue-50 rounded-xl overflow-hidden group cursor-pointer border border-blue-100">
+                    <div class="h-40 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Đồ uống & Giải khát" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-gray-800 text-lg mb-1">Đồ Uống & Nước Giải Khát</h3>
+                        <p class="text-xs text-gray-500">Bia, nước ngọt, trà, nước suối...</p>
+                    </div>
+                </div>
+
+                <!-- Danh mục 3 -->
+                <div class="bg-yellow-50 rounded-xl overflow-hidden group cursor-pointer border border-yellow-100">
+                    <div class="h-40 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1599599810769-bcde5a160d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Bánh kẹo & Ăn vặt" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-gray-800 text-lg mb-1">Bánh Kẹo & Ăn Vặt</h3>
+                        <p class="text-xs text-gray-500">Snack, sữa tươi, bánh ngọt...</p>
+                    </div>
+                </div>
+
+                <!-- Danh mục 4 -->
+                <div class="bg-green-50 rounded-xl overflow-hidden group cursor-pointer border border-green-100">
+                    <div class="h-40 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1584824486516-0555a07fc511?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Hóa Mỹ Phẩm" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-gray-800 text-lg mb-1">Đồ Dùng & Hóa Mỹ Phẩm</h3>
+                        <p class="text-xs text-gray-500">Bột giặt, dầu gội, giấy vệ sinh...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Banner Kêu gọi nhỏ -->
+            <div class="mt-12 bg-gradient-to-r from-brand-red to-rose-600 rounded-2xl p-6 sm:p-10 text-center text-white shadow-xl">
+                <h3 class="text-2xl sm:text-3xl font-bold mb-4">Bạn đang cần mua gì?</h3>
+                <p class="mb-6 opacity-90 max-w-xl mx-auto">Chỉ cần nhắn tin Zalo danh sách đồ cần mua, Sang Lũy sẽ nhặt sẵn đồ và báo giá cho bạn ngay lập tức!</p>
+                <a href="https://zalo.me/0901234567" target="_blank" class="inline-block bg-white text-brand-red px-8 py-3 rounded-full font-bold text-lg hover:bg-gray-100 transition shadow">
+                    <i class="fa-solid fa-comment-dots mr-2"></i> Nhắn tin Zalo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Liên hệ -->
+    <footer id="lien-he" class="bg-gray-900 text-white pt-16 pb-8 border-t-4 border-brand-red">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mb-12">
+                <!-- Thông tin cửa hàng -->
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-10 h-10 bg-brand-red rounded-full flex items-center justify-center text-white">
+                            <i class="fa-solid fa-store text-xl"></i>
+                        </div>
+                        <h2 class="font-extrabold text-2xl tracking-tight text-white">SANG LŨY</h2>
+                    </div>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Tạp hóa Sang Lũy - Nơi mua sắm thân thuộc, tiện lợi và uy tín của bà con khu vực. Cảm ơn quý khách đã luôn tin tưởng và ủng hộ cửa hàng.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-red transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-red transition"><i class="fa-solid fa-comment"></i></a>
+                    </div>
+                </div>
+
+                <!-- Liên hệ -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-brand-yellow">Thông Tin Liên Hệ</h3>
+                    <ul class="space-y-4 text-gray-300">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-location-dot mt-1 mr-3 text-brand-red text-lg w-5 text-center"></i> 
+                            <span>Số 123 Đường X, Phường Y, Quận Z, TP. HCM (Kế bên cây xăng)</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-phone mr-3 text-brand-red text-lg w-5 text-center"></i> 
+                            <a href="tel:0901234567" class="hover:text-white text-lg font-bold">090 123 4567 (Cô Sang)</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-clock mr-3 text-brand-red text-lg w-5 text-center"></i> 
+                            <span>Mở cửa: 06:00 Sáng - 22:00 Tối</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Bản đồ (Giả lập) -->
+                <div class="bg-gray-800 rounded-xl p-2 h-48 sm:h-auto overflow-hidden flex items-center justify-center relative group cursor-pointer border border-gray-700">
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Bản đồ" class="w-full h-full object-cover opacity-50 group-hover:opacity-30 transition">
+                    <div class="absolute text-center">
+                        <i class="fa-solid fa-map-location-dot text-4xl text-brand-red mb-2"></i>
+                        <p class="font-bold">Xem trên Google Maps</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-500">
+                <p>&copy; 2026 Tạp Hóa Sang Lũy. Phục vụ bằng sự tận tâm.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Nút Gọi/Zalo nổi (Floating Action Buttons) -->
+    <div class="fab-container flex flex-col gap-3">
+        <!-- Nút Zalo -->
+        <a href="https://zalo.me/0901234567" target="_blank" class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white shadow-lg hover:scale-110 transition duration-300 relative group">
+            <span class="font-bold text-xs absolute w-full text-center">Zalo</span>
+            <!-- Tooltip -->
+            <span class="absolute right-14 bg-gray-900 text-white px-2 py-1 rounded text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition pointer-events-none">Nhắn Zalo</span>
+        </a>
+        <!-- Nút Gọi điện -->
+        <a href="tel:0901234567" class="w-14 h-14 bg-brand-red rounded-full flex items-center justify-center text-white shadow-lg hover:scale-110 transition duration-300 relative group animate-ring">
+            <i class="fa-solid fa-phone text-xl"></i>
+            <!-- Tooltip -->
+            <span class="absolute right-16 bg-brand-red text-white px-3 py-1.5 rounded-lg text-sm font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition pointer-events-none shadow-md">
+                Gọi giao hàng
+                <!-- Mũi tên tooltip -->
+                <div class="absolute top-1/2 -right-1 w-2 h-2 bg-brand-red transform -translate-y-1/2 rotate-45"></div>
+            </span>
+        </a>
+    </div>
+
+    <!-- JavaScript Xử lý Menu Mobile -->
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        // Toggle menu khi bấm nút
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Tự động đóng menu khi bấm vào link
+        const links = menu.querySelectorAll('a');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Thay đổi shadow navbar khi cuộn
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 10) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
